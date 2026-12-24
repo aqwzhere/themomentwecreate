@@ -1,1 +1,1170 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 STEM | Our Forever Memories</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --white:#fffaff;
+    --pink:#f6cadd;
+    --lightpink:#fceaf2;
+    --purple:#a78bca;
+    --lightpurple:#eee5fa;
+    --redpink:#d96b91;
+    --dark:#49364f;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior:smooth;
+}
+
+body {
+    background:var(--white);
+    color:var(--dark);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+}
+
+body.loading {
+    overflow:hidden;
+}
+
+a {
+    color:inherit;
+    text-decoration:none;
+}
+
+section {
+    padding:110px 8%;
+    position:relative;
+    overflow:hidden;
+}
+
+.serif {
+    font-family:'Playfair Display',serif;
+}
+
+.tag {
+    color:var(--redpink);
+    letter-spacing:4px;
+    font-size:11px;
+    font-weight:600;
+    text-transform:uppercase;
+}
+
+.heading {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(38px,6vw,72px);
+    margin:15px 0;
+}
+
+.description {
+    color:#88768d;
+    line-height:2;
+    max-width:650px;
+    margin:0 auto;
+    font-size:14px;
+}
+
+/* PARTICLES */
+
+#particles {
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:5;
+    overflow:hidden;
+}
+
+.particle {
+    position:absolute;
+    bottom:-30px;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--pink);
+    opacity:.6;
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    to {
+        transform:translateY(-110vh) translateX(70px);
+        opacity:0;
+    }
+}
+
+/* NAVIGATION */
+
+nav {
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:18px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:20;
+    background:#fffaffd9;
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid #f5dce9;
+}
+
+.logo {
+    font-family:'Playfair Display',serif;
+    font-size:23px;
+    font-weight:700;
+    color:var(--redpink);
+}
+
+.nav-links {
+    display:flex;
+    gap:25px;
+    font-size:11px;
+    letter-spacing:1px;
+    color:#78647e;
+}
+
+.nav-links a:hover {
+    color:var(--redpink);
+}
+
+/* OPENING */
+
+.hero {
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:
+        radial-gradient(circle at 20% 20%,#f8d9e9,transparent 35%),
+        radial-gradient(circle at 80% 80%,#e5d8fa,transparent 40%),
+        var(--white);
+}
+
+.hero::before,
+.hero::after {
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    border:1px solid #dcb7d7;
+    border-radius:50%;
+    animation:rotate 20s linear infinite;
+}
+
+.hero::after {
+    width:450px;
+    height:450px;
+    animation-direction:reverse;
+    border-color:#eac8dc;
+}
+
+@keyframes rotate {
+    to { transform:rotate(360deg); }
+}
+
+.hero-content {
+    position:relative;
+    z-index:2;
+}
+
+.hero h1 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(65px,13vw,150px);
+    color:var(--purple);
+    line-height:1.1;
+    animation:heroIn 1.5s ease both;
+    text-shadow:5px 8px 30px #bda0d644;
+}
+
+@keyframes heroIn {
+    from { opacity:0; transform:translateY(50px); }
+    to { opacity:1; transform:translateY(0); }
+}
+
+.hero p {
+    letter-spacing:5px;
+    font-size:11px;
+    margin-top:15px;
+    color:#927c9d;
+}
+
+.hero-label {
+    color:var(--redpink);
+    font-size:11px;
+    letter-spacing:5px;
+    margin-bottom:15px;
+}
+
+/* GIFT */
+
+.gift-area {
+    margin:65px auto 35px;
+    height:135px;
+    width:150px;
+    position:relative;
+    cursor:pointer;
+    z-index:3;
+}
+
+.gift-box {
+    position:absolute;
+    bottom:0;
+    width:130px;
+    height:90px;
+    left:10px;
+    background:var(--redpink);
+    border-radius:5px;
+    box-shadow:0 15px 30px #d96b9144;
+}
+
+.gift-box::before {
+    content:"";
+    position:absolute;
+    left:53px;
+    height:100%;
+    width:25px;
+    background:#fff0cc;
+}
+
+.gift-lid {
+    position:absolute;
+    top:25px;
+    left:0;
+    width:150px;
+    height:28px;
+    background:#c75a86;
+    border-radius:5px;
+    z-index:2;
+    transition:1s cubic-bezier(.2,.8,.2,1);
+}
+
+.gift-lid::before {
+    content:"";
+    position:absolute;
+    left:62px;
+    width:25px;
+    height:28px;
+    background:#fff0cc;
+}
+
+.gift-area.open .gift-lid {
+    transform:translateY(-100px) rotate(-20deg);
+}
+
+.gift-area.open {
+    animation:giftBounce .7s;
+}
+
+@keyframes giftBounce {
+    50% { transform:scale(1.15); }
+}
+
+.main-btn {
+    padding:15px 35px;
+    background:var(--purple);
+    border:none;
+    border-radius:50px;
+    color:white;
+    cursor:pointer;
+    font-family:inherit;
+    letter-spacing:1px;
+    transition:.3s;
+    box-shadow:0 8px 25px #a78bca55;
+}
+
+.main-btn:hover {
+    transform:translateY(-5px);
+    background:var(--redpink);
+    box-shadow:0 15px 30px #d96b9144;
+}
+
+.scroll-hint {
+    position:absolute;
+    bottom:30px;
+    font-size:10px;
+    letter-spacing:4px;
+    animation:bob 2s infinite;
+}
+
+@keyframes bob {
+    50% { transform:translateY(10px); }
+}
+
+/* INTRO */
+
+.intro {
+    background:var(--lightpurple);
+    text-align:center;
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.intro-card {
+    max-width:800px;
+    margin:auto;
+    padding:50px 25px;
+}
+
+.intro-text {
+    font-size:15px;
+    line-height:2.3;
+    color:#796782;
+    margin-top:25px;
+}
+
+.big-quote {
+    font-family:'Playfair Display',serif;
+    font-size:80px;
+    color:var(--redpink);
+}
+
+/* STATS */
+
+.stats {
+    background:white;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    text-align:center;
+    gap:30px;
+}
+
+.stat h2 {
+    font-family:'Playfair Display',serif;
+    font-size:55px;
+    color:var(--redpink);
+}
+
+.stat p {
+    font-size:12px;
+    letter-spacing:2px;
+    color:#927c9d;
+}
+
+/* STORY */
+
+.story {
+    background:var(--lightpink);
+    text-align:center;
+}
+
+.story-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    margin-top:55px;
+}
+
+.story-card {
+    background:white;
+    padding:35px 25px;
+    border-radius:18px;
+    text-align:left;
+    box-shadow:0 15px 40px #d96b9110;
+    transition:.4s;
+}
+
+.story-card:hover {
+    transform:translateY(-12px);
+    box-shadow:0 20px 45px #d96b9125;
+}
+
+.story-number {
+    font-size:35px;
+    color:var(--purple);
+    font-family:'Playfair Display',serif;
+}
+
+.story-card h3 {
+    margin:15px 0;
+    font-family:'Playfair Display',serif;
+    font-size:23px;
+}
+
+.story-card p {
+    color:#8c7b91;
+    line-height:2;
+    font-size:13px;
+}
+
+/* VIDEO */
+
+.video-section {
+    text-align:center;
+    background:white;
+}
+
+.video-frame {
+    max-width:900px;
+    margin:45px auto 0;
+    padding:12px;
+    border-radius:20px;
+    background:linear-gradient(135deg,var(--pink),var(--purple),var(--redpink));
+    box-shadow:0 25px 60px #a78bca33;
+}
+
+.video-frame video {
+    width:100%;
+    display:block;
+    border-radius:12px;
+    background:#29202d;
+}
+
+/* GALLERY */
+
+.gallery-section {
+    text-align:center;
+    background:var(--lightpurple);
+}
+
+.gallery {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-top:50px;
+}
+
+.photo {
+    height:280px;
+    position:relative;
+    overflow:hidden;
+    border-radius:15px;
+    cursor:pointer;
+    background:#dfcce9;
+}
+
+.photo img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.7s;
+}
+
+.photo:hover img {
+    transform:scale(1.12);
+}
+
+.photo span {
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    padding:20px 10px;
+    color:white;
+    font-size:12px;
+    background:linear-gradient(transparent,#38283fbb);
+    opacity:0;
+    transition:.4s;
+}
+
+.photo:hover span {
+    opacity:1;
+}
+
+/* LIGHTBOX */
+
+.lightbox {
+    position:fixed;
+    inset:0;
+    background:#211727ed;
+    z-index:100;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.lightbox.show {
+    display:flex;
+    animation:fade .3s;
+}
+
+.lightbox img {
+    max-width:90%;
+    max-height:85vh;
+    border:5px solid white;
+    border-radius:10px;
+}
+
+.close-lightbox {
+    position:absolute;
+    top:25px;
+    right:35px;
+    color:white;
+    font-size:35px;
+    cursor:pointer;
+}
+
+/* TIMELINE */
+
+.timeline-section {
+    background:var(--lightpink);
+    text-align:center;
+}
+
+.timeline {
+    max-width:700px;
+    margin:60px auto 0;
+    text-align:left;
+    border-left:3px solid var(--purple);
+    padding-left:35px;
+}
+
+.timeline-item {
+    margin-bottom:60px;
+    position:relative;
+}
+
+.timeline-item::before {
+    content:"";
+    position:absolute;
+    width:15px;
+    height:15px;
+    border-radius:50%;
+    background:var(--redpink);
+    left:-44px;
+    top:5px;
+    box-shadow:0 0 0 7px #d96b9122;
+}
+
+.timeline-item small {
+    color:var(--redpink);
+    letter-spacing:3px;
+}
+
+.timeline-item h3 {
+    font-family:'Playfair Display',serif;
+    font-size:28px;
+    margin:10px 0;
+}
+
+.timeline-item p {
+    font-size:13px;
+    line-height:2;
+    color:#88768d;
+}
+
+/* LETTER */
+
+.letter-section {
+    background:white;
+    text-align:center;
+}
+
+.letter {
+    max-width:700px;
+    margin:40px auto;
+    padding:55px;
+    background:linear-gradient(135deg,#fff8fc,#f1e7fb);
+    border:1px solid #ead6e9;
+    border-radius:15px;
+    box-shadow:0 20px 60px #a78bca22;
+    text-align:left;
+    line-height:2.2;
+    color:#796782;
+    font-size:14px;
+}
+
+.letter h3 {
+    font-family:'Playfair Display',serif;
+    font-size:32px;
+    color:var(--redpink);
+    margin-bottom:25px;
+}
+
+/* ENDING */
+
+.ending {
+    min-height:90vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+        radial-gradient(circle at top left,#f6cadd,transparent 40%),
+        radial-gradient(circle at bottom right,#d9c5f0,transparent 40%),
+        white;
+}
+
+.ending h2 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(45px,9vw,100px);
+    color:var(--purple);
+}
+
+.ending p {
+    max-width:600px;
+    color:#87758d;
+    line-height:2.2;
+    margin-top:25px;
+}
+
+.ending .final {
+    margin-top:45px;
+    color:var(--redpink);
+    letter-spacing:4px;
+    font-size:12px;
+}
+
+/* FOOTER */
+
+footer {
+    background:var(--dark);
+    color:#f6cadd;
+    padding:35px;
+    text-align:center;
+    font-size:11px;
+    letter-spacing:3px;
+}
+
+/* REVEAL */
+
+.reveal {
+    opacity:0;
+    transform:translateY(65px);
+    transition:opacity 1s ease,transform 1s ease;
+}
+
+.reveal.active {
+    opacity:1;
+    transform:translateY(0);
+}
+
+@keyframes fade {
+    from { opacity:0; }
+    to { opacity:1; }
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+    .nav-links {
+        display:none;
+    }
+
+    .story-grid {
+        grid-template-columns:1fr;
+    }
+
+    .gallery {
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+
+    .photo {
+        height:170px;
+    }
+
+    .stats {
+        grid-template-columns:1fr;
+    }
+
+    .letter {
+        padding:30px 22px;
+    }
+
+    section {
+        padding:85px 6%;
+    }
+}
+
+</style>
+</head>
+
+<body class="loading">
+
+<div id="particles"></div>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">5 STEM.</div>
+
+    <div class="nav-links">
+        <a href="#home">HOME</a>
+        <a href="#story">OUR STORY</a>
+        <a href="#video">VIDEO</a>
+        <a href="#gallery">GALLERY</a>
+        <a href="#letter">LETTER</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="hero-label">A TIME CAPSULE OF MEMORIES</div>
+
+        <h1>5 STEM</h1>
+
+        <p>WE WERE HERE. WE WERE TOGETHER.</p>
+
+        <div class="gift-area" id="gift">
+            <div class="gift-box"></div>
+            <div class="gift-lid"></div>
+        </div>
+
+        <button class="main-btn" onclick="openGift()">
+            OPEN YOUR GIFT
+        </button>
+
+    </div>
+
+    <div class="scroll-hint">SCROLL TO EXPLORE ↓</div>
+
+</section>
+
+<!-- INTRO -->
+
+<section class="intro" id="intro">
+
+    <div class="intro-card reveal">
+
+        <div class="big-quote">“</div>
+
+        <div class="tag">A LITTLE INTRODUCTION</div>
+
+        <h2 class="heading">Once Upon A Time...</h2>
+
+        <p class="intro-text">
+            We were just a group of students sharing the same classroom.
+
+            We came with different stories, different personalities
+            and different dreams.
+
+            We never knew that these ordinary days would eventually
+            become memories we'd wish to experience again.
+
+            This website is a little reminder of everything
+            we shared together.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="stats reveal">
+
+    <div class="stat">
+        <h2>01</h2>
+        <p>ONE CLASS</p>
+    </div>
+
+    <div class="stat">
+        <h2>∞</h2>
+        <p>MEMORIES</p>
+    </div>
+
+    <div class="stat">
+        <h2>2026</h2>
+        <p>OUR YEAR</p>
+    </div>
+
+</section>
+
+<!-- STORY -->
+
+<section class="story" id="story">
+
+    <div class="reveal">
+
+        <div class="tag">OUR LITTLE WORLD</div>
+
+        <h2 class="heading">More Than A Classroom</h2>
+
+        <p class="description">
+            Every ordinary school day had a story of its own.
+            Here are some of the moments that made our class special.
+        </p>
+
+        <div class="story-grid">
+
+            <div class="story-card">
+                <div class="story-number">01</div>
+                <h3>The Beginning</h3>
+                <p>
+                    The first days, new faces, unfamiliar names
+                    and the beginning of something unforgettable.
+                </p>
+            </div>
+
+            <div class="story-card">
+                <div class="story-number">02</div>
+                <h3>The Chaos</h3>
+                <p>
+                    The laughter, random conversations,
+                    funny moments and unforgettable classroom memories.
+                </p>
+            </div>
+
+            <div class="story-card">
+                <div class="story-number">03</div>
+                <h3>The Last Chapter</h3>
+                <p>
+                    All those little moments slowly became
+                    something we never wanted to forget.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- VIDEO -->
+
+<section class="video-section" id="video">
+
+    <div class="reveal">
+
+        <div class="tag">PRESS PLAY</div>
+
+        <h2 class="heading">The Memories We Made</h2>
+
+        <p class="description">
+            A collection of moments, captured in time.
+        </p>
+
+        <div class="video-frame">
+
+            <video controls preload="metadata" poster="poster.jpg">
+                <source src="graduation.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery-section" id="gallery">
+
+    <div class="reveal">
+
+        <div class="tag">THE PHOTO ALBUM</div>
+
+        <h2 class="heading">Captured Forever.</h2>
+
+        <p class="description">
+            Different days. Different memories.
+            One unforgettable class.
+        </p>
+
+        <div class="gallery">
+
+            <div class="photo" onclick="showImage(this)">
+                <img src="photo1.jpg" alt="Class memory">
+                <span>Our classroom</span>
+            </div>
+
+            <div class="photo" onclick="showImage(this)">
+                <img src="photo2.jpg" alt="Class memory">
+                <span>Our people</span>
+            </div>
+
+            <div class="photo" onclick="showImage(this)">
+                <img src="photo3.jpg" alt="Class memory">
+                <span>Little moments</span>
+            </div>
+
+            <div class="photo" onclick="showImage(this)">
+                <img src="photo4.jpg" alt="Class memory">
+                <span>Unforgettable days</span>
+            </div>
+
+            <div class="photo" onclick="showImage(this)">
+                <img src="photo5.jpg" alt="Class memory">
+                <span>Our memories</span>
+            </div>
+
+            <div class="photo" onclick="showImage(this)">
+                <img src="photo6.jpg" alt="Class memory">
+                <span>Forever 5 STEM</span>
+            </div>
+
+            <div class="photo" onclick="showImage(this)">
+                <img src="photo7.jpg" alt="Class memory">
+                <span>One last picture</span>
+            </div>
+
+            <div class="photo" onclick="showImage(this)">
+                <img src="photo8.jpg" alt="Class memory">
+                <span>Together</span>
+            </div>
+
+            <div class="photo" onclick="showImage(this)">
+                <img src="photo9.jpg" alt="Class memory">
+                <span>Class of 2026</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LIGHTBOX -->
+
+<div class="lightbox" id="lightbox" onclick="closeImage()">
+    <span class="close-lightbox">×</span>
+    <img id="bigImage" src="" alt="Enlarged class memory">
+</div>
+
+<!-- TIMELINE -->
+
+<section class="timeline-section">
+
+    <div class="reveal">
+
+        <div class="tag">OUR JOURNEY</div>
+
+        <h2 class="heading">Every Chapter Matters.</h2>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <small>THE BEGINNING</small>
+                <h3>First Day Together</h3>
+                <p>
+                    A new classroom, new classmates
+                    and the start of our journey.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <small>THE JOURNEY</small>
+                <h3>Days We Will Remember</h3>
+                <p>
+                    Lessons, school events, laughter
+                    and all the little things in between.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <small>THE FINAL DAYS</small>
+                <h3>One Last Chapter</h3>
+                <p>
+                    We started realising that our time
+                    together was slowly coming to an end.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <small>FOREVER</small>
+                <h3>Not Really Goodbye</h3>
+                <p>
+                    Different paths, different destinations,
+                    but the memories remain.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LETTER -->
+
+<section class="letter-section" id="letter">
+
+    <div class="reveal">
+
+        <div class="tag">A LETTER TO EVERYONE</div>
+
+        <h2 class="heading">Dear 5 STEM,</h2>
+
+        <div class="letter">
+
+            <h3>To the people who made it special,</h3>
+
+            <p>
+                We might not realise how special these moments are
+                while we're living them.
+
+                The random jokes, the conversations,
+                the classroom noise, the group pictures
+                and even the ordinary days.
+
+                One day, we might look back and wish
+                we could experience them all over again.
+            </p>
+
+            <br>
+
+            <p>
+                Thank you for being part of this journey.
+
+                Thank you for every memory,
+                every laugh and every little moment
+                that made our school days meaningful.
+            </p>
+
+            <br>
+
+            <p>
+                Wherever life takes us next,
+                I hope we never forget the people
+                we once shared a classroom with.
+            </p>
+
+            <br>
+
+            <strong>With love,</strong><br>
+            <span style="color:#d96b91;">Your 5 STEM family.</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="ending">
+
+    <div class="reveal">
+
+        <div class="tag">THIS IS OUR STORY</div>
+
+        <h2>Not The End.</h2>
+
+        <p>
+            We may leave the classroom,
+            but we'll never leave the memories behind.
+
+            Some chapters end, but the stories
+            stay with us forever.
+
+            Thank you for being part of 5 STEM.
+        </p>
+
+        <div class="final">
+            CLASS OF 2026 · FOREVER REMEMBERED
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    MADE WITH LOVE · 5 STEM © 2026
+</footer>
+
+<script>
+
+// OPEN GIFT
+
+let opened = false;
+
+function openGift() {
+
+    if(opened) return;
+
+    opened = true;
+
+    document.getElementById("gift").classList.add("open");
+
+    setTimeout(() => {
+        document.getElementById("intro")
+        .scrollIntoView({behavior:"smooth"});
+    },850);
+
+}
+
+// SCROLL REVEAL
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+
+    });
+
+}, {
+    threshold:0.15
+});
+
+document.querySelectorAll(".reveal").forEach(el => {
+    observer.observe(el);
+});
+
+// PHOTO LIGHTBOX
+
+function showImage(element) {
+
+    const image = element.querySelector("img");
+
+    document.getElementById("bigImage").src = image.src;
+
+    document.getElementById("lightbox")
+    .classList.add("show");
+
+}
+
+function closeImage() {
+    document.getElementById("lightbox")
+    .classList.remove("show");
+}
+
+// FLOATING PARTICLES
+
+const particleContainer = document.getElementById("particles");
+
+for(let i=0; i<25; i++) {
+
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+
+    particle.style.left = Math.random()*100 + "%";
+
+    particle.style.animationDuration =
+        (8 + Math.random()*12) + "s";
+
+    particle.style.animationDelay =
+        Math.random()*10 + "s";
+
+    particleContainer.appendChild(particle);
+
+}
+
+// ENABLE SCROLL
+
+window.addEventListener("load", () => {
+    document.body.classList.remove("loading");
+});
+
+</script>
+
+</body>
+</html>
+
